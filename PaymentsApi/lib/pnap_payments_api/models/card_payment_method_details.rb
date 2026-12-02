@@ -96,7 +96,7 @@ module PaymentsApi
         invalid_properties.push('invalid value for "last_four_digits", last_four_digits cannot be nil.')
       end
 
-      pattern = Regexp.new(/\d{4}$/)
+      pattern = Regexp.new(/^\d{4}$/)
       if @last_four_digits !~ pattern
         invalid_properties.push("invalid value for \"last_four_digits\", must conform to the pattern #{pattern}.")
       end
@@ -110,7 +110,7 @@ module PaymentsApi
       warn '[DEPRECATED] the `valid?` method is obsolete'
       return false if @card_type.nil?
       return false if @last_four_digits.nil?
-      return false if @last_four_digits !~ Regexp.new(/\d{4}$/)
+      return false if @last_four_digits !~ Regexp.new(/^\d{4}$/)
       true
     end
 
@@ -131,7 +131,7 @@ module PaymentsApi
         fail ArgumentError, 'last_four_digits cannot be nil'
       end
 
-      pattern = Regexp.new(/\d{4}$/)
+      pattern = Regexp.new(/^\d{4}$/)
       if last_four_digits !~ pattern
         fail ArgumentError, "invalid value for \"last_four_digits\", must conform to the pattern #{pattern}."
       end

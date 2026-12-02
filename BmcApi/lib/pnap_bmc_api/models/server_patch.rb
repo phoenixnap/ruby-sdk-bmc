@@ -96,7 +96,7 @@ module BmcApi
         invalid_properties.push('invalid value for "hostname", the character length must be greater than or equal to 1.')
       end
 
-      pattern = Regexp.new(/[a-zA-Z0-9().-]+/)
+      pattern = Regexp.new(/^[a-zA-Z0-9().-]+$/)
       if !@hostname.nil? && @hostname !~ pattern
         invalid_properties.push("invalid value for \"hostname\", must conform to the pattern #{pattern}.")
       end
@@ -111,7 +111,7 @@ module BmcApi
       return false if !@description.nil? && @description.to_s.length > 250
       return false if !@hostname.nil? && @hostname.to_s.length > 100
       return false if !@hostname.nil? && @hostname.to_s.length < 1
-      return false if !@hostname.nil? && @hostname !~ Regexp.new(/[a-zA-Z0-9().-]+/)
+      return false if !@hostname.nil? && @hostname !~ Regexp.new(/^[a-zA-Z0-9().-]+$/)
       true
     end
 
@@ -144,7 +144,7 @@ module BmcApi
         fail ArgumentError, 'invalid value for "hostname", the character length must be greater than or equal to 1.'
       end
 
-      pattern = Regexp.new(/[a-zA-Z0-9().-]+/)
+      pattern = Regexp.new(/^[a-zA-Z0-9().-]+$/)
       if hostname !~ pattern
         fail ArgumentError, "invalid value for \"hostname\", must conform to the pattern #{pattern}."
       end

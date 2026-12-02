@@ -115,7 +115,7 @@ module BmcApi
         invalid_properties.push('invalid value for "name", the character length must be greater than or equal to 1.')
       end
 
-      pattern = Regexp.new(/^(?!\s*$).+/)
+      pattern = Regexp.new(/^(?!\s*$).+$/)
       if @name !~ pattern
         invalid_properties.push("invalid value for \"name\", must conform to the pattern #{pattern}.")
       end
@@ -124,7 +124,7 @@ module BmcApi
         invalid_properties.push('invalid value for "key", key cannot be nil.')
       end
 
-      pattern = Regexp.new(/^(?!\s*$).+/)
+      pattern = Regexp.new(/^(?!\s*$).+$/)
       if @key !~ pattern
         invalid_properties.push("invalid value for \"key\", must conform to the pattern #{pattern}.")
       end
@@ -140,9 +140,9 @@ module BmcApi
       return false if @name.nil?
       return false if @name.to_s.length > 100
       return false if @name.to_s.length < 1
-      return false if @name !~ Regexp.new(/^(?!\s*$).+/)
+      return false if @name !~ Regexp.new(/^(?!\s*$).+$/)
       return false if @key.nil?
-      return false if @key !~ Regexp.new(/^(?!\s*$).+/)
+      return false if @key !~ Regexp.new(/^(?!\s*$).+$/)
       true
     end
 
@@ -171,7 +171,7 @@ module BmcApi
         fail ArgumentError, 'invalid value for "name", the character length must be greater than or equal to 1.'
       end
 
-      pattern = Regexp.new(/^(?!\s*$).+/)
+      pattern = Regexp.new(/^(?!\s*$).+$/)
       if name !~ pattern
         fail ArgumentError, "invalid value for \"name\", must conform to the pattern #{pattern}."
       end
@@ -186,7 +186,7 @@ module BmcApi
         fail ArgumentError, 'key cannot be nil'
       end
 
-      pattern = Regexp.new(/^(?!\s*$).+/)
+      pattern = Regexp.new(/^(?!\s*$).+$/)
       if key !~ pattern
         fail ArgumentError, "invalid value for \"key\", must conform to the pattern #{pattern}."
       end
