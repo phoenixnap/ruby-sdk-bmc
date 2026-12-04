@@ -1,7 +1,7 @@
 =begin
 #Rancher Solution API
 
-#Simplify enterprise-grade Kubernetes cluster operations and management with Rancher on Bare Metal Cloud. Deploy Kubernetes clusters using a few API calls.<br> <br> <span class='pnap-api-knowledge-base-link'> Knowledge base articles to help you can be found <a href='https://phoenixnap.com/kb/rancher-bmc-integration-kubernetes' target='_blank'>here</a> </span><br> <br> <b>All URLs are relative to (https://api.phoenixnap.com/solutions/rancher/v1beta)</b> 
+#Simplify enterprise-grade Kubernetes cluster operations and management with Rancher on Bare Metal Cloud. Deploy Kubernetes clusters using a few API calls.<br> <br> <span class='pnap-api-knowledge-base-link'> Knowledge base articles to help you can be found <a href='https://phoenixnap.com/kb/rancher-bmc-integration-kubernetes' target='_blank'>here</a> </span><br> <br> <b>All URLs are relative to (https://api.phoenixnap.com/solutions/rancher/v1betabeta)</b> 
 
 The version of the OpenAPI document: 0.1
 Contact: support@phoenixnap.com
@@ -159,7 +159,7 @@ module RancherApi
     def initialize
       @scheme = 'https'
       @host = 'api.phoenixnap.com'
-      @base_path = '/solutions/rancher/v1beta'
+      @base_path = '/solutions/rancher/v1betabeta'
       @server_index = nil
       @server_operation_index = {}
       @server_variables = {}
@@ -258,7 +258,7 @@ module RancherApi
     def server_settings
       [
         {
-          url: "https://api.phoenixnap.com/solutions/rancher/v1beta",
+          url: "https://api.phoenixnap.com/solutions/rancher/v1betabeta",
           description: "No description provided",
         }
       ]
