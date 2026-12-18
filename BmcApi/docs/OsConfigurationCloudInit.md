@@ -12,7 +12,7 @@
 require 'pnap_bmc_api'
 
 instance = BmcApi::OsConfigurationCloudInit.new(
-  user_data: [B@353f472a
+  user_data: [B@7fb8bad0
 )
 ```
 
